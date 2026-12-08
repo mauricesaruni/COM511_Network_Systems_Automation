@@ -1,3 +1,4 @@
+
 $TTL 86400
 @       IN      SOA     ns1.{{ domain_name }}. root.{{ domain_name }}. (
 
@@ -10,12 +11,11 @@ $TTL 86400
 ; Name Server Information
 @       IN      NS      ns1.{{ domain_name }}.
 
-; Static reverse entry for name server itself
-10.2.0.192			IN	PTR	ns1.{{ domain_name }}.
+; Reverse pointer for DNS server
+{{ dns_ip.split('.')[-1] }} IN PTR ns1.{{ domain_name }}.
 
-; Reverse pointers (PTR) - last octet of the IPs
-
+; Reverse pointers for company nodes
 {% for host in groups['company_nodes'] %}
-{{ hostvars[host]['ansible_host']  }}	IN	PTR	{{ host }}.{{ domain_name }}.
+{{ hostvars[host]['ansible_host'].split('.')[-1] }} IN PTR {{ host }}.{{ domain_name }}.
 {% endfor %}
 
